@@ -37,6 +37,7 @@ export const StationsView: React.FC<Props> = ({ days, onOpenStation }) => {
   const [error, setError] = useState<string | null>(null);
   const [region, setRegion] = useState("");
   const [search, setSearch] = useState("");
+  const [appliedSearch, setAppliedSearch] = useState("");
   const [onlyExceptions, setOnlyExceptions] = useState(false);
   const [sort, setSort] = useState("alerts_desc");
   const [page, setPage] = useState(1);
@@ -52,14 +53,14 @@ export const StationsView: React.FC<Props> = ({ days, onOpenStation }) => {
       onlyExceptions: String(onlyExceptions),
     });
     if (region) qs.set("region", region);
-    if (search.trim()) qs.set("search", search.trim());
+    if (appliedSearch.trim()) qs.set("search", appliedSearch.trim());
     apiGet<StationsResp>(`/api/stations?${qs.toString()}`)
       .then(setData)
       .catch((e: Error) => setError(e.message))
       .finally(() => setLoading(false));
   };
 
-  useEffect(load, [days, region, onlyExceptions, sort, page]);
+  useEffect(load, [days, region, appliedSearch, onlyExceptions, sort, page]);
 
   return (
     <div className="panel">
@@ -82,11 +83,11 @@ export const StationsView: React.FC<Props> = ({ days, onOpenStation }) => {
           onKeyDown={(e) => {
             if (e.key === "Enter") {
               setPage(1);
-              load();
+              setAppliedSearch(search.trim());
             }
           }}
         />
-        <button type="button" className="btn" onClick={() => { setPage(1); load(); }}>Buscar</button>
+        <button type="button" className="btn" onClick={() => { setPage(1); setAppliedSearch(search.trim()); }}>Buscar</button>
         <select className="select" aria-label="Filtrar por región" value={region} onChange={(e) => { setRegion(e.target.value); setPage(1); }}>
           <option value="">Todas las regiones</option>
           {(data?.regions ?? []).map((r) => <option key={r} value={r}>{r}</option>)}
@@ -113,7 +114,7 @@ export const StationsView: React.FC<Props> = ({ days, onOpenStation }) => {
       ) : !data || data.items.length === 0 ? (
         <div className="state-box">
           Ninguna estación coincide con los filtros aplicados.{" "}
-          <button type="button" className="btn-link" onClick={() => { setRegion(""); setSearch(""); setOnlyExceptions(false); setPage(1); }}>
+          <button type="button" className="btn-link" onClick={() => { setRegion(""); setSearch(""); setAppliedSearch(""); setOnlyExceptions(false); setPage(1); }}>
             Restablecer filtros
           </button>
         </div>

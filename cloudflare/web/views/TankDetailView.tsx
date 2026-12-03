@@ -61,19 +61,26 @@ export const TankDetailView: React.FC<Props> = ({ tankId, days, initialDate, onO
   const [actionMsg, setActionMsg] = useState<string | null>(null);
 
   useEffect(() => {
+    setSelectedDate(initialDate ?? "");
+  }, [tankId, initialDate]);
+
+  useEffect(() => {
+    let active = true;
     setLoading(true);
     setError(null);
     apiGet<TankSeriesResp>(`/api/tanks/${encodeURIComponent(tankId)}/series?days=${days}`)
       .then((res) => {
+        if (!active) return;
         setData(res);
-        if (!selectedDate && res.series.length) {
+        if (!initialDate && res.series.length) {
           const flagged = [...res.series].reverse().find((r) => r.alert_level !== "NONE");
           setSelectedDate(flagged?.operational_date ?? res.series[res.series.length - 1].operational_date);
         }
       })
-      .catch((e: Error) => setError(e.message))
-      .finally(() => setLoading(false));
-  }, [tankId, days]);
+      .catch((e: Error) => { if (active) setError(e.message); })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, [tankId, days, initialDate]);
 
   useEffect(() => {
     if (!tankId) return;

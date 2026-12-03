@@ -31,6 +31,7 @@ interface Props {
 export const QualityView: React.FC<Props> = ({ onOpenTank }) => {
   const [data, setData] = useState<QualityResp | null>(null);
   const [stationId, setStationId] = useState("");
+  const [appliedStation, setAppliedStation] = useState("");
   const [reason, setReason] = useState("");
   const [page, setPage] = useState(1);
   const [loading, setLoading] = useState(true);
@@ -40,7 +41,7 @@ export const QualityView: React.FC<Props> = ({ onOpenTank }) => {
     setLoading(true);
     setError(null);
     const qs = new URLSearchParams({ page: String(page), pageSize: "20" });
-    if (stationId.trim()) qs.set("stationId", stationId.trim().toUpperCase());
+    if (appliedStation.trim()) qs.set("stationId", appliedStation.trim().toUpperCase());
     if (reason) qs.set("reason", reason);
     apiGet<QualityResp>(`/api/quality?${qs.toString()}`)
       .then(setData)
@@ -48,7 +49,7 @@ export const QualityView: React.FC<Props> = ({ onOpenTank }) => {
       .finally(() => setLoading(false));
   };
 
-  useEffect(load, [reason, page]);
+  useEffect(load, [appliedStation, reason, page]);
 
   return (
     <div className="panel">
@@ -70,9 +71,9 @@ export const QualityView: React.FC<Props> = ({ onOpenTank }) => {
           aria-label="Filtrar por código de estación"
           value={stationId}
           onChange={(e) => setStationId(e.target.value)}
-          onKeyDown={(e) => { if (e.key === "Enter") { setPage(1); load(); } }}
+          onKeyDown={(e) => { if (e.key === "Enter") { setPage(1); setAppliedStation(stationId.trim()); } }}
         />
-        <button type="button" className="btn" onClick={() => { setPage(1); load(); }}>Filtrar</button>
+        <button type="button" className="btn" onClick={() => { setPage(1); setAppliedStation(stationId.trim()); }}>Filtrar</button>
         <select className="select" aria-label="Filtrar por motivo de calidad" value={reason} onChange={(e) => { setReason(e.target.value); setPage(1); }}>
           <option value="">Todos los motivos</option>
           <option value="cierre_invalido">Cierre ausente/duplicado</option>
@@ -90,7 +91,12 @@ export const QualityView: React.FC<Props> = ({ onOpenTank }) => {
       ) : error ? (
         <div className="state-box state-error">{error} <button type="button" className="btn" onClick={load}>Reintentar</button></div>
       ) : !data || data.items.length === 0 ? (
-        <div className="state-box">Sin registros retenidos para los filtros actuales.</div>
+        <div className="state-box">
+          Sin registros retenidos para los filtros actuales.{" "}
+          <button type="button" className="btn-link" onClick={() => { setStationId(""); setAppliedStation(""); setReason(""); setPage(1); }}>
+            Restablecer filtros
+          </button>
+        </div>
       ) : (
         <>
           <div className="table-wrap">

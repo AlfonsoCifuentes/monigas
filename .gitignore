@@ -13,6 +13,7 @@ dist/
 /data/derived/excel/*.csv
 /data/derived/video_tmp/
 /portfolio/*.mp4
+/portfolio/*.wav
 /cloudflare/node_modules/
 /cloudflare/dist/
 /cloudflare/.wrangler/

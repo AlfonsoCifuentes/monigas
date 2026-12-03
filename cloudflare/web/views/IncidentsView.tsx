@@ -73,7 +73,10 @@ export const IncidentsView: React.FC<Props> = ({ selectedIncidentId, onSelectInc
     apiGet<{ items: IncidentSummary[] }>(`/api/incidents${qs}`)
       .then((res) => {
         setItems(res.items);
-        if (!selectedIncidentId && res.items.length > 0) {
+        if (res.items.length === 0) {
+          onSelectIncident(null);
+          setDetail(null);
+        } else if (!selectedIncidentId || !res.items.some((x) => x.incident_id === selectedIncidentId)) {
           onSelectIncident(res.items[0].incident_id);
         }
       })

@@ -1,0 +1,99 @@
+1
+00:00:00,000 --> 00:00:02,676
+Hola, soy Alfonso Cifuentes. Esto es Monigas,
+
+2
+00:00:02,716 --> 00:00:05,934
+un proyecto propio de portfolio sobre datos sintéticos
+
+3
+00:00:05,974 --> 00:00:10,018
+para controlar inventarios de combustible en estaciones de servicio.
+
+4
+00:00:10,428 --> 00:00:13,156
+La pantalla principal funciona por excepción:
+
+5
+00:00:13,196 --> 00:00:16,233
+resume el volumen de ventas y las alertas activas,
+
+6
+00:00:16,273 --> 00:00:20,273
+y agrupa los problemas por episodio sin repetir el mismo depósito.
+
+7
+00:00:20,683 --> 00:00:25,790
+Trabaja sobre ciento veinte estaciones repartidas en trece comunidades autónomas
+
+8
+00:00:25,830 --> 00:00:28,170
+y más de cinco millones de registros,
+
+9
+00:00:28,210 --> 00:00:32,589
+con filtros por región, ordenación y acceso rápido a las excepciones.
+
+10
+00:00:32,999 --> 00:00:36,080
+Si entramos en un caso concreto como E001-T1,
+
+11
+00:00:36,120 --> 00:00:41,005
+vemos el pico de ocho mil cuatrocientos litros en la desviación diaria,
+
+12
+00:00:41,045 --> 00:00:46,395
+el balance acumulado de referencia fija y la curva de teórico frente a medido.
+
+13
+00:00:46,805 --> 00:00:51,245
+Más abajo se consulta el movimiento original con su referencia de origen
+
+14
+00:00:51,285 --> 00:00:55,829
+y la tabla diaria, conservando siempre los nulos sin convertirlos en cero.
+
+15
+00:00:56,239 --> 00:01:01,285
+Cuando falla una sonda o faltan lotes de venta, el día no inventa una desviación:
+
+16
+00:01:01,325 --> 00:01:03,358
+se retiene en la cola de calidad,
+
+17
+00:01:03,398 --> 00:01:07,356
+cruzado con el estado de los seiscientos equipos ATG y gateways.
+
+18
+00:01:07,766 --> 00:01:11,613
+Desde cualquier anomalía abrimos una incidencia con hipótesis,
+
+19
+00:01:11,653 --> 00:01:13,933
+nunca diagnóstico de fuga confirmada,
+
+20
+00:01:13,973 --> 00:01:19,116
+con historial de cambios, comentarios y avisos simulados a cliente o mantenimiento.
+
+21
+00:01:19,526 --> 00:01:23,261
+En Informes generamos el resumen consolidado por regiones
+
+22
+00:01:23,301 --> 00:01:28,803
+o el detalle de una estación concreta, listos para exportar a CSV o imprimir en PDF.
+
+23
+00:01:29,213 --> 00:01:32,504
+Todo se apoya en Excel con macros VBA,
+
+24
+00:01:32,544 --> 00:01:36,712
+un motor estadístico en Python evaluado a ciegas
+
+25
+00:01:36,752 --> 00:01:42,127
+y esta web desplegada íntegramente en Cloudflare Workers y D1.

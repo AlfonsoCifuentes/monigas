@@ -11,11 +11,31 @@ const ALLOWED_WINDOWS = new Set([30, 60, 90, 180]);
 const VALID_PRIORITIES = new Set(["Baja", "Media", "Alta", "Critica"]);
 const VALID_STATUSES = new Set(["Abierta", "En investigacion", "En seguimiento", "Resuelta", "Cerrada"]);
 
+function normalizeWindowDays(raw: string | undefined, fallback = 30): number {
+  const n = Number.parseInt(raw ?? "", 10);
+  if (Number.isNaN(n)) return fallback;
+  if (ALLOWED_WINDOWS.has(n)) return n;
+  if (n <= 45) return 30;
+  if (n <= 75) return 60;
+  if (n <= 135) return 90;
+  return 180;
+}
+
 function windowStartDate(days: number): string {
   const safeDays = ALLOWED_WINDOWS.has(days) ? days : 30;
   const end = new Date(`${CUTOFF_DATE}T00:00:00Z`);
   end.setUTCDate(end.getUTCDate() - (safeDays - 1));
   return end.toISOString().slice(0, 10);
+}
+
+async function parseJsonBody<T>(req: Request): Promise<{ ok: true; data: T } | { ok: false }> {
+  try {
+    const data = (await req.json()) as T;
+    if (!data || typeof data !== "object") return { ok: false };
+    return { ok: true, data };
+  } catch {
+    return { ok: false };
+  }
 }
 
 function parseIntClamped(raw: string | undefined, fallback: number, min: number, max: number): number {
@@ -55,7 +75,7 @@ app.get("/api/meta", async (c) => {
 });
 
 app.get("/api/overview", async (c) => {
-  const days = parseIntClamped(c.req.query("days"), 30, 30, 180);
+  const days = normalizeWindowDays(c.req.query("days"), 30);
   const start = windowStartDate(days);
 
   const kpi = await c.env.DB.prepare(
@@ -147,7 +167,7 @@ app.get("/api/overview", async (c) => {
 });
 
 app.get("/api/stations", async (c) => {
-  const days = parseIntClamped(c.req.query("days"), 30, 30, 180);
+  const days = normalizeWindowDays(c.req.query("days"), 30);
   const start = windowStartDate(days);
   const region = (c.req.query("region") ?? "").trim();
   const search = (c.req.query("search") ?? "").trim();
@@ -422,7 +442,13 @@ app.get("/api/equipment", async (c) => {
   return c.json({ equipment: eq.results, workOrders: wo.results });
 });
 
+app.use("/api/incidents/*", async (c, next) => {
+  await next();
+  c.header("Cache-Control", "no-store");
+});
+
 app.get("/api/incidents", async (c) => {
+  c.header("Cache-Control", "no-store");
   const status = (c.req.query("status") ?? "").trim();
   const priority = (c.req.query("priority") ?? "").trim();
   const stationId = (c.req.query("stationId") ?? "").trim();
@@ -459,7 +485,7 @@ app.get("/api/incidents", async (c) => {
 });
 
 app.post("/api/incidents", async (c) => {
-  const body = await c.req.json<{
+  const parsed = await parseJsonBody<{
     station_id?: string;
     tank_id?: string;
     operational_date?: string;
@@ -468,10 +494,18 @@ app.post("/api/incidents", async (c) => {
     hypothesis?: string;
     priority?: string;
     assignee?: string;
-  }>();
+  }>(c.req.raw);
+  if (!parsed.ok) return c.json({ error: "Cuerpo JSON inválido." }, 400);
+  const body = parsed.data;
 
   if (!body.station_id || !body.tank_id || !body.operational_date) {
     return c.json({ error: "station_id, tank_id y operational_date son obligatorios." }, 400);
+  }
+  const tankExists = await c.env.DB.prepare("SELECT tank_id FROM tanks WHERE tank_id = ? AND station_id = ?")
+    .bind(body.tank_id, body.station_id)
+    .first();
+  if (!tankExists) {
+    return c.json({ error: `Combinación estación/depósito no válida (${body.station_id} / ${body.tank_id}).` }, 404);
   }
   const alertType = (body.alert_type ?? "MANUAL_REVIEW").trim();
   const key = `${body.operational_date}|${body.tank_id}|${alertType}`;
@@ -579,7 +613,9 @@ app.get("/api/incidents/:incidentId", async (c) => {
 
 app.patch("/api/incidents/:incidentId", async (c) => {
   const incidentId = c.req.param("incidentId").trim();
-  const body = await c.req.json<{ status?: string; priority?: string; assignee?: string; changedBy?: string }>();
+  const parsed = await parseJsonBody<{ status?: string; priority?: string; assignee?: string; changedBy?: string }>(c.req.raw);
+  if (!parsed.ok) return c.json({ error: "Cuerpo JSON inválido." }, 400);
+  const body = parsed.data;
 
   const current = await c.env.DB.prepare("SELECT * FROM incidents WHERE incident_id = ?")
     .bind(incidentId)
@@ -618,7 +654,9 @@ app.patch("/api/incidents/:incidentId", async (c) => {
 
 app.post("/api/incidents/:incidentId/comments", async (c) => {
   const incidentId = c.req.param("incidentId").trim();
-  const body = await c.req.json<{ author?: string; body?: string }>();
+  const parsed = await parseJsonBody<{ author?: string; body?: string }>(c.req.raw);
+  if (!parsed.ok) return c.json({ error: "Cuerpo JSON inválido." }, 400);
+  const body = parsed.data;
   if (!body.body || !body.body.trim()) {
     return c.json({ error: "El comentario no puede estar vacío." }, 400);
   }
@@ -640,13 +678,15 @@ app.post("/api/incidents/:incidentId/comments", async (c) => {
 
 app.post("/api/incidents/:incidentId/comms", async (c) => {
   const incidentId = c.req.param("incidentId").trim();
-  const body = await c.req.json<{
+  const parsed = await parseJsonBody<{
     recipient_type?: "cliente" | "mantenimiento";
     recipient_name?: string;
     channel?: string;
     subject?: string;
     body?: string;
-  }>();
+  }>(c.req.raw);
+  if (!parsed.ok) return c.json({ error: "Cuerpo JSON inválido." }, 400);
+  const body = parsed.data;
 
   const inc = await c.env.DB.prepare("SELECT station_id FROM incidents WHERE incident_id = ?")
     .bind(incidentId)

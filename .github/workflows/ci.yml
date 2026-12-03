@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  python-tests:
+    name: Python (unittest & pytest)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install test dependencies
+        run: pip install pytest pandas numpy openpyxl
+      - name: Run reference unittest suite
+        run: python -m unittest discover -s tests -v
+      - name: Run analytical engine pytest suite
+        run: pytest -v
+
+  cloudflare-build:
+    name: Cloudflare Worker & React Typecheck + Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cloudflare
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: cloudflare/package-lock.json
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Typecheck TypeScript (Worker + Web)
+        run: npm run typecheck
+      - name: Build Vite production bundle
+        run: npm run build:web
