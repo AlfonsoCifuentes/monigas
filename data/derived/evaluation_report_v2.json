@@ -1,0 +1,418 @@
+{
+  "methodology": "Evaluacion ciega por particion de estaciones y periodo temporal sin fuga de etiquetas.",
+  "split": {
+    "train": "E001-E060, 2024-12-03 a 2025-12-02",
+    "blind_test": "E061-E120, 2025-12-03 a 2026-12-02"
+  },
+  "train": {
+    "partition": "train_E001_E060_Y1",
+    "tank_days": 87600,
+    "clean_tank_days": 86744,
+    "day_level": {
+      "tp": 515,
+      "fp": 112,
+      "fn": 341,
+      "precision": 0.8214,
+      "recall": 0.6016,
+      "f1": 0.6945,
+      "false_alarms_per_tank_day": 0.00129
+    },
+    "event_level": {
+      "total_events": 277,
+      "detected_events": 241,
+      "event_coverage": 0.87,
+      "mean_delay_days": 0.65,
+      "median_delay_days": 0.0
+    },
+    "by_scenario": {
+      "communications_failure": {
+        "total": 30,
+        "detected": 30,
+        "detection_rate": 1.0,
+        "by_statistical_alert": 0,
+        "by_quality_gate": 30,
+        "mean_delay_days": 0.0
+      },
+      "duplicate_close": {
+        "total": 17,
+        "detected": 17,
+        "detection_rate": 1.0,
+        "by_statistical_alert": 0,
+        "by_quality_gate": 17,
+        "mean_delay_days": 0.0
+      },
+      "duplicate_delivery": {
+        "total": 30,
+        "detected": 30,
+        "detection_rate": 1.0,
+        "by_statistical_alert": 0,
+        "by_quality_gate": 30,
+        "mean_delay_days": 0.0
+      },
+      "late_sale": {
+        "total": 18,
+        "detected": 0,
+        "detection_rate": 0.0,
+        "by_statistical_alert": 0,
+        "by_quality_gate": 0,
+        "mean_delay_days": null
+      },
+      "missing_close": {
+        "total": 30,
+        "detected": 30,
+        "detection_rate": 1.0,
+        "by_statistical_alert": 0,
+        "by_quality_gate": 30,
+        "mean_delay_days": 0.0
+      },
+      "missing_sale": {
+        "total": 30,
+        "detected": 30,
+        "detection_rate": 1.0,
+        "by_statistical_alert": 0,
+        "by_quality_gate": 30,
+        "mean_delay_days": 0.0
+      },
+      "out_of_range": {
+        "total": 30,
+        "detected": 30,
+        "detection_rate": 1.0,
+        "by_statistical_alert": 0,
+        "by_quality_gate": 30,
+        "mean_delay_days": 0.0
+      },
+      "pending_adjustment": {
+        "total": 16,
+        "detected": 0,
+        "detection_rate": 0.0,
+        "by_statistical_alert": 0,
+        "by_quality_gate": 0,
+        "mean_delay_days": null
+      },
+      "physical_loss_gradual": {
+        "total": 30,
+        "detected": 28,
+        "detection_rate": 0.9333,
+        "by_statistical_alert": 28,
+        "by_quality_gate": 0,
+        "mean_delay_days": 5.57
+      },
+      "physical_loss_step": {
+        "total": 13,
+        "detected": 13,
+        "detection_rate": 1.0,
+        "by_statistical_alert": 13,
+        "by_quality_gate": 0,
+        "mean_delay_days": 0.0
+      },
+      "sensor_bias": {
+        "total": 16,
+        "detected": 16,
+        "detection_rate": 1.0,
+        "by_statistical_alert": 16,
+        "by_quality_gate": 0,
+        "mean_delay_days": 0.0
+      },
+      "wrong_delivery_volume": {
+        "total": 17,
+        "detected": 17,
+        "detection_rate": 1.0,
+        "by_statistical_alert": 17,
+        "by_quality_gate": 0,
+        "mean_delay_days": 0.0
+      }
+    }
+  },
+  "blind_test": {
+    "partition": "blind_test_E061_E120_Y2",
+    "tank_days": 87600,
+    "clean_tank_days": 86775,
+    "day_level": {
+      "tp": 583,
+      "fp": 114,
+      "fn": 242,
+      "precision": 0.8364,
+      "recall": 0.7067,
+      "f1": 0.7661,
+      "false_alarms_per_tank_day": 0.00131
+    },
+    "event_level": {
+      "total_events": 266,
+      "detected_events": 232,
+      "event_coverage": 0.8722,
+      "mean_delay_days": 0.06,
+      "median_delay_days": 0.0
+    },
+    "by_scenario": {
+      "duplicate_close": {
+        "total": 16,
+        "detected": 16,
+        "detection_rate": 1.0,
+        "by_statistical_alert": 0,
+        "by_quality_gate": 16,
+        "mean_delay_days": 0.0
+      },
+      "duplicate_sale": {
+        "total": 30,
+        "detected": 30,
+        "detection_rate": 1.0,
+        "by_statistical_alert": 0,
+        "by_quality_gate": 30,
+        "mean_delay_days": 0.0
+      },
+      "frozen_sensor": {
+        "total": 30,
+        "detected": 30,
+        "detection_rate": 1.0,
+        "by_statistical_alert": 0,
+        "by_quality_gate": 30,
+        "mean_delay_days": 0.0
+      },
+      "intermittent_bias": {
+        "total": 30,
+        "detected": 30,
+        "detection_rate": 1.0,
+        "by_statistical_alert": 30,
+        "by_quality_gate": 0,
+        "mean_delay_days": 0.4
+      },
+      "late_sale": {
+        "total": 16,
+        "detected": 0,
+        "detection_rate": 0.0,
+        "by_statistical_alert": 0,
+        "by_quality_gate": 0,
+        "mean_delay_days": null
+      },
+      "missing_delivery": {
+        "total": 30,
+        "detected": 30,
+        "detection_rate": 1.0,
+        "by_statistical_alert": 30,
+        "by_quality_gate": 0,
+        "mean_delay_days": 0.0
+      },
+      "pending_adjustment": {
+        "total": 14,
+        "detected": 1,
+        "detection_rate": 0.0714,
+        "by_statistical_alert": 1,
+        "by_quality_gate": 0,
+        "mean_delay_days": 1.0
+      },
+      "physical_loss_step": {
+        "total": 10,
+        "detected": 10,
+        "detection_rate": 1.0,
+        "by_statistical_alert": 10,
+        "by_quality_gate": 0,
+        "mean_delay_days": 0.0
+      },
+      "sensor_bias": {
+        "total": 14,
+        "detected": 13,
+        "detection_rate": 0.9286,
+        "by_statistical_alert": 13,
+        "by_quality_gate": 0,
+        "mean_delay_days": 0.0
+      },
+      "temperature_bias": {
+        "total": 30,
+        "detected": 26,
+        "detection_rate": 0.8667,
+        "by_statistical_alert": 26,
+        "by_quality_gate": 0,
+        "mean_delay_days": 0.0
+      },
+      "wrong_delivery_volume": {
+        "total": 16,
+        "detected": 16,
+        "detection_rate": 1.0,
+        "by_statistical_alert": 16,
+        "by_quality_gate": 0,
+        "mean_delay_days": 0.0
+      },
+      "wrong_sale_date": {
+        "total": 30,
+        "detected": 30,
+        "detection_rate": 1.0,
+        "by_statistical_alert": 0,
+        "by_quality_gate": 30,
+        "mean_delay_days": 0.0
+      }
+    }
+  },
+  "full_reference": {
+    "partition": "full_dataset_reference",
+    "tank_days": 350400,
+    "clean_tank_days": 347040,
+    "day_level": {
+      "tp": 2165,
+      "fp": 425,
+      "fn": 1195,
+      "precision": 0.8359,
+      "recall": 0.6443,
+      "f1": 0.7277,
+      "false_alarms_per_tank_day": 0.00122
+    },
+    "event_level": {
+      "total_events": 1080,
+      "detected_events": 944,
+      "event_coverage": 0.8741,
+      "mean_delay_days": 0.34,
+      "median_delay_days": 0.0
+    },
+    "by_scenario": {
+      "communications_failure": {
+        "total": 60,
+        "detected": 60,
+        "detection_rate": 1.0,
+        "by_statistical_alert": 0,
+        "by_quality_gate": 60,
+        "mean_delay_days": 0.0
+      },
+      "duplicate_close": {
+        "total": 60,
+        "detected": 60,
+        "detection_rate": 1.0,
+        "by_statistical_alert": 0,
+        "by_quality_gate": 60,
+        "mean_delay_days": 0.0
+      },
+      "duplicate_delivery": {
+        "total": 60,
+        "detected": 60,
+        "detection_rate": 1.0,
+        "by_statistical_alert": 0,
+        "by_quality_gate": 60,
+        "mean_delay_days": 0.0
+      },
+      "duplicate_sale": {
+        "total": 60,
+        "detected": 60,
+        "detection_rate": 1.0,
+        "by_statistical_alert": 0,
+        "by_quality_gate": 60,
+        "mean_delay_days": 0.0
+      },
+      "frozen_sensor": {
+        "total": 60,
+        "detected": 60,
+        "detection_rate": 1.0,
+        "by_statistical_alert": 0,
+        "by_quality_gate": 60,
+        "mean_delay_days": 0.0
+      },
+      "intermittent_bias": {
+        "total": 60,
+        "detected": 60,
+        "detection_rate": 1.0,
+        "by_statistical_alert": 60,
+        "by_quality_gate": 0,
+        "mean_delay_days": 0.48
+      },
+      "late_sale": {
+        "total": 60,
+        "detected": 0,
+        "detection_rate": 0.0,
+        "by_statistical_alert": 0,
+        "by_quality_gate": 0,
+        "mean_delay_days": null
+      },
+      "missing_close": {
+        "total": 60,
+        "detected": 60,
+        "detection_rate": 1.0,
+        "by_statistical_alert": 0,
+        "by_quality_gate": 60,
+        "mean_delay_days": 0.0
+      },
+      "missing_delivery": {
+        "total": 60,
+        "detected": 60,
+        "detection_rate": 1.0,
+        "by_statistical_alert": 60,
+        "by_quality_gate": 0,
+        "mean_delay_days": 0.0
+      },
+      "missing_sale": {
+        "total": 60,
+        "detected": 60,
+        "detection_rate": 1.0,
+        "by_statistical_alert": 0,
+        "by_quality_gate": 60,
+        "mean_delay_days": 0.0
+      },
+      "out_of_range": {
+        "total": 60,
+        "detected": 60,
+        "detection_rate": 1.0,
+        "by_statistical_alert": 0,
+        "by_quality_gate": 60,
+        "mean_delay_days": 0.0
+      },
+      "pending_adjustment": {
+        "total": 60,
+        "detected": 3,
+        "detection_rate": 0.05,
+        "by_statistical_alert": 3,
+        "by_quality_gate": 0,
+        "mean_delay_days": 0.67
+      },
+      "physical_loss_gradual": {
+        "total": 60,
+        "detected": 51,
+        "detection_rate": 0.85,
+        "by_statistical_alert": 51,
+        "by_quality_gate": 0,
+        "mean_delay_days": 5.71
+      },
+      "physical_loss_step": {
+        "total": 60,
+        "detected": 60,
+        "detection_rate": 1.0,
+        "by_statistical_alert": 60,
+        "by_quality_gate": 0,
+        "mean_delay_days": 0.0
+      },
+      "sensor_bias": {
+        "total": 60,
+        "detected": 60,
+        "detection_rate": 1.0,
+        "by_statistical_alert": 60,
+        "by_quality_gate": 0,
+        "mean_delay_days": 0.0
+      },
+      "temperature_bias": {
+        "total": 60,
+        "detected": 50,
+        "detection_rate": 0.8333,
+        "by_statistical_alert": 50,
+        "by_quality_gate": 0,
+        "mean_delay_days": 0.0
+      },
+      "wrong_delivery_volume": {
+        "total": 60,
+        "detected": 60,
+        "detection_rate": 1.0,
+        "by_statistical_alert": 60,
+        "by_quality_gate": 0,
+        "mean_delay_days": 0.0
+      },
+      "wrong_sale_date": {
+        "total": 60,
+        "detected": 60,
+        "detection_rate": 1.0,
+        "by_statistical_alert": 0,
+        "by_quality_gate": 60,
+        "mean_delay_days": 0.0
+      }
+    }
+  },
+  "limitations": [
+    "Los umbrales son parametros de demostracion sobre datos sinteticos; no equivalen a certificacion EPA ni MI-IP 04.",
+    "No se promete detectar el 100 % de los escenarios: un sesgo constante de sonda que desplaza por igual apertura y cierre se cancela en el balance diario y solo deja huella en el salto de continuidad al inicio/fin.",
+    "Las recepciones tardias (late_sale) se marcan como WATCH en la comparativa as-of, no como ALERT grave, para evitar inflar falsas alarmas operativas.",
+    "Ninguna alerta estadistica equivale a fuga confirmada; requiere verificacion humana de albaranes, surtidores, calibracion y mantenimiento."
+  ]
+}

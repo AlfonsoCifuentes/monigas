@@ -1,0 +1,67 @@
+table,field,sqlite_type,primary_key,foreign_key,description
+adjustments,record_id,TEXT,True,,Identificador único de fila recibida
+adjustments,tank_id,TEXT,False,tanks,Identificador de depósito
+adjustments,operational_date,TEXT,False,,Fecha operativa UTC; puede contener error deliberado
+adjustments,event_at,TEXT,False,,Instante del movimiento UTC
+adjustments,volume_l,INTEGER,False,,"Volumen nominal observado o registrado, litros; ajustes con signo"
+adjustments,reason,TEXT,False,,Motivo del ajuste registrado
+customers,customer_id,TEXT,True,,Identificador sintético de operador
+customers,name,TEXT,False,,Nombre ficticio o denominación del producto
+customers,segment,TEXT,False,,Segmento de operador simulado
+deliveries,record_id,TEXT,True,,Identificador único de fila recibida
+deliveries,source_ref,TEXT,False,,Identificador de movimiento/lectura de origen; puede repetirse en duplicados
+deliveries,tank_id,TEXT,False,tanks,Identificador de depósito
+deliveries,operational_date,TEXT,False,,Fecha operativa UTC; puede contener error deliberado
+deliveries,event_at,TEXT,False,,Instante del movimiento UTC
+deliveries,received_at,TEXT,False,,Instante de recepción del registro UTC
+deliveries,volume_l,INTEGER,False,,"Volumen nominal observado o registrado, litros; ajustes con signo"
+equipment,equipment_id,TEXT,True,,Identificador del equipo
+equipment,station_id,TEXT,False,stations,Identificador de estación
+equipment,tank_id,TEXT,False,tanks,Identificador de depósito
+equipment,equipment_type,TEXT,False,,Tipo de equipo simulado
+equipment_status,status_id,TEXT,True,,Identificador único de observación de equipo
+equipment_status,equipment_id,TEXT,False,equipment,Identificador del equipo
+equipment_status,operational_date,TEXT,False,,Fecha operativa UTC; puede contener error deliberado
+equipment_status,observed_at,TEXT,False,,Instante de observación UTC
+equipment_status,status,TEXT,False,,Estado operativo o estado de orden de trabajo según tabla
+equipment_status,latency_ms,INTEGER,False,,Latencia simulada en milisegundos; nulo si offline
+equipment_status,battery_pct,INTEGER,False,,Batería simulada en porcentaje; nulo cuando no aplica
+products,product_id,TEXT,True,,Identificador de producto
+products,name,TEXT,False,,Nombre ficticio o denominación del producto
+providers,provider_id,TEXT,True,,Identificador sintético de mantenimiento
+providers,name,TEXT,False,,Nombre ficticio o denominación del producto
+providers,specialty,TEXT,False,,Especialidad de mantenimiento ficticia
+readings,record_id,TEXT,True,,Identificador único de fila recibida
+readings,source_ref,TEXT,False,,Identificador de movimiento/lectura de origen; puede repetirse en duplicados
+readings,tank_id,TEXT,False,tanks,Identificador de depósito
+readings,operational_date,TEXT,False,,Fecha operativa UTC; puede contener error deliberado
+readings,measured_at,TEXT,False,,Instante de medición UTC
+readings,received_at,TEXT,False,,Instante de recepción del registro UTC
+readings,reading_kind,TEXT,False,,"open, close o interval_1…5"
+readings,volume_l,INTEGER,False,,"Volumen nominal observado o registrado, litros; ajustes con signo"
+readings,temperature_c,REAL,False,,Temperatura sintética en grados Celsius
+sales,record_id,TEXT,True,,Identificador único de fila recibida
+sales,source_ref,TEXT,False,,Identificador de movimiento/lectura de origen; puede repetirse en duplicados
+sales,tank_id,TEXT,False,tanks,Identificador de depósito
+sales,operational_date,TEXT,False,,Fecha operativa UTC; puede contener error deliberado
+sales,event_at,TEXT,False,,Instante del movimiento UTC
+sales,received_at,TEXT,False,,Instante de recepción del registro UTC
+sales,volume_l,INTEGER,False,,"Volumen nominal observado o registrado, litros; ajustes con signo"
+sales,transaction_count,INTEGER,False,,"Recuento aproximado de transacciones agrupadas, no tickets individuales"
+stations,station_id,TEXT,True,,Identificador de estación
+stations,customer_id,TEXT,False,customers,Identificador sintético de operador
+stations,provider_id,TEXT,False,providers,Identificador sintético de mantenimiento
+stations,name,TEXT,False,,Nombre ficticio o denominación del producto
+stations,region,TEXT,False,,"Región nominal, no ubicación de instalación real"
+stations,station_type,TEXT,False,,Categoría operativa simulada
+tanks,tank_id,TEXT,True,,Identificador de depósito
+tanks,station_id,TEXT,False,stations,Identificador de estación
+tanks,product_id,TEXT,False,products,Identificador de producto
+tanks,capacity_l,INTEGER,False,,"Capacidad máxima nominal del depósito, litros"
+tanks,nominal_sales_l_day,INTEGER,False,,"Venta diaria base del simulador, litros/día"
+work_orders,order_id,TEXT,True,,Identificador de orden de mantenimiento simulada
+work_orders,equipment_id,TEXT,False,equipment,Identificador del equipo
+work_orders,opened_at,TEXT,False,,Fecha de apertura UTC
+work_orders,closed_at,TEXT,False,,Fecha de cierre UTC; nulo si abierta
+work_orders,description,TEXT,False,,Descripción genérica de la intervención simulada
+work_orders,status,TEXT,False,,Estado operativo o estado de orden de trabajo según tabla

@@ -1,0 +1,50 @@
+{
+  "dataset_version": "1.0.0",
+  "seed": 20261202,
+  "synthetic": true,
+  "timezone": "UTC",
+  "start_date": "2024-12-03",
+  "end_date": "2026-12-02",
+  "stations": 48,
+  "tanks": 192,
+  "days": 730,
+  "operational_rows": 2016878,
+  "rows_by_table": {
+    "customers": 12,
+    "providers": 8,
+    "products": 3,
+    "stations": 48,
+    "equipment": 240,
+    "tanks": 192,
+    "readings": 980592,
+    "sales": 840960,
+    "equipment_status": 175200,
+    "deliveries": 18405,
+    "adjustments": 1146,
+    "work_orders": 72
+  },
+  "truth_rows": {
+    "events": 432,
+    "physical_daily": 140160
+  },
+  "scenarios_by_kind": {
+    "physical_loss_gradual": 24,
+    "physical_loss_step": 24,
+    "missing_delivery": 24,
+    "duplicate_delivery": 24,
+    "wrong_delivery_volume": 24,
+    "duplicate_sale": 24,
+    "missing_sale": 24,
+    "late_sale": 24,
+    "wrong_sale_date": 24,
+    "missing_close": 24,
+    "duplicate_close": 24,
+    "frozen_sensor": 24,
+    "out_of_range": 24,
+    "sensor_bias": 24,
+    "temperature_bias": 24,
+    "communications_failure": 24,
+    "pending_adjustment": 24,
+    "intermittent_bias": 24
+  }
+}

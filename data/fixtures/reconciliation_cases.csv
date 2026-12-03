@@ -1,0 +1,9 @@
+case_id,opening_l,deliveries_l,sales_l,adjustments_l,measured_l,quality_status,expected_theoretical_l,expected_deviation_l,expected_deviation_pct
+normal,10000,5000,3000,0,12000,VALID_INPUT,12000,0,0
+shortage,10000,5000,3000,0,11800,VALID_INPUT,12000,-200,-1.666666666666667
+surplus,10000,0,2500,0,7600,VALID_INPUT,7500,100,1.333333333333333
+adjustment,10000,0,500,40,9540,VALID_INPUT,9540,0,0
+no_stock,1000,0,1000,0,0,VALID_INPUT,0,0,
+missing_close,10000,0,2000,0,,REVIEW_DATA,,,
+duplicate_sale,10000,0,2500,0,7500,REVIEW_DATA,,,
+invalid_reading,10000,0,2000,0,40000,REVIEW_DATA,,,
