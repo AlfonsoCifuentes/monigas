@@ -1,20 +1,33 @@
-# Guion de vídeo de demostración (60–90 segundos)
+# Guion de locución sincronizado — `portfolio/monigas_demo.mp4` (82 s)
 
-**Duración objetivo**: ~75 segundos (ritmo pausado, tono directo y técnico, voz propia).
+**Archivo de vídeo generado**: `portfolio/monigas_demo.mp4` (`1280×720`, 30 fps, H.264, `82,1 s`, mudo).
+**Ritmo recomendado**: natural y pausado (~135 palabras por minuto). Puedes leerlo tal cual mientras grabas la voz encima en Clipchamp, CapCut, DaVinci Resolve u OBS.
 
 ---
 
-**[0:00 – 0:12] Contexto (pantalla: Resumen por excepción en `http://127.0.0.1:8787/`)**
-«Hola, soy Alfonso Cifuentes. Esto es Monigas, un proyecto propio de portfolio sobre datos sintéticos para practicar la conciliación de inventarios de combustible, el control de calidad del dato y el seguimiento de incidencias.»
+### `[0:00 – 0:05]` — Portada / Hero
+> «Hola, soy Alfonso Cifuentes. Esto es **Monigas**, un proyecto propio de portfolio sobre datos sintéticos para controlar inventarios de combustible en estaciones de servicio.»
 
-**[0:12 – 0:28] Excel y automatización VBA (pantalla: `excel/Monigas_operativo.xlsx` — `Conciliacion`, `Dashboard` e `Informe`)**
-«Empecé por la herramienta que se usa cada día en operaciones: Excel. En lugar de volcar dos millones de registros a una hoja, cargo agregados por depósito-día, conservo los nulos sin convertirlos en cero y automatizo con módulos VBA la importación, el recálculo, el alta sin duplicados de incidencias y la exportación a PDF.»
+### `[0:05 – 0:14]` — KPIs, estaciones prioritarias y episodios agrupados
+> «La pantalla principal funciona por excepción: resume el volumen de ventas, las alertas activas y agrupa los problemas por episodio, sin repetir cinco veces el mismo depósito.»
 
-**[0:28 – 0:46] Criterio analítico y caso real (pantalla: `E001-T1` el `2026-10-09` y `Cola de calidad` `E032-T1`)**
-«Por debajo, un motor en Python y SQLite separa siempre calidad de detección. Si una sonda está obsoleta —como en E032-T1— el día se retiene en la cola de calidad en vez de inventar una desviación. Cuando la entrada es válida, aplico balance diario, acumulado y control estadístico con MAD y CUSUM, evaluado a ciegas en estaciones y fechas separadas: 84,7 % de precisión y 1,2 falsas alarmas por cada mil depósito-días.»
+### `[0:14 – 0:23]` — Red de 120 estaciones en 13 regiones
+> «Trabaja sobre ciento veinte estaciones repartidas en trece comunidades autónomas y más de cinco millones de registros, con filtros por región, ordenación y acceso rápido a las estaciones con excepciones.»
 
-**[0:46 – 1:05] Aplicación Cloudflare e incidencia (pantalla: `Incidencias` -> `INC-2026-0001` -> `Informes`)**
-«La interfaz y la API corren íntegramente en Cloudflare Workers con base de datos D1. Desde una anomalía como el superávit de E001-T1 o E045-T1 abrimos una incidencia con hipótesis —nunca diagnóstico de fuga confirmada—, registramos cambios, comentarios y avisos simulados a mantenimiento, y sacamos el informe en CSV o PDF.»
+### `[0:23 – 0:34]` — Caso investigado (`E001-T1`, `+8.400 L`) y gráficos técnicos
+> «Si entramos en un caso concreto como **E001-T1**, vemos el pico de ocho mil cuatrocientos litros en la desviación diaria, el balance acumulado de referencia fija y la curva de teórico frente a medido.»
 
-**[1:05 – 1:15] Cierre**
-«Todo el código, las pruebas y las limitaciones reales están documentados en el repositorio. Gracias por verlo.»
+### `[0:34 – 0:42]` — Trazabilidad original (`source_ref`) y conciliación diaria
+> «Más abajo se consulta el movimiento original con su referencia de origen y la tabla diaria, conservando siempre los valores nulos sin convertirlos nunca en cero.»
+
+### `[0:42 – 0:50]` — Cola de calidad (`REVIEW_DATA`) y salud de equipos
+> «Cuando falla una sonda o faltan lotes de venta, el día no inventa una desviación: se retiene en la cola de calidad, cruzado con el estado de los seiscientos equipos ATG y gateways.»
+
+### `[0:50 – 1:02]` — Incidencias persistentes y comunicaciones simuladas
+> «Desde cualquier anomalía abrimos una incidencia con hipótesis —nunca diagnóstico de fuga confirmada—, con historial de cambios, comentarios y avisos simulados a cliente o mantenimiento.»
+
+### `[1:02 – 1:14]` — Informes consolidados y por estación
+> «En Informes generamos el resumen consolidado por regiones o el detalle de una estación concreta, listos para exportar a CSV o imprimir en PDF.»
+
+### `[1:14 – 1:22]` — Placa final (Excel/VBA, Python/SQLite y Cloudflare)
+> «Todo se apoya en Excel con macros VBA, un motor estadístico en Python evaluado a ciegas y esta web desplegada íntegramente en Cloudflare Workers y D1. Tenéis la demo y el código en el enlace.»

@@ -11,6 +11,8 @@ dist/
 /data/ground-truth/*.csv
 /data/v2/
 /data/derived/excel/*.csv
+/data/derived/video_tmp/
+/portfolio/*.mp4
 /cloudflare/node_modules/
 /cloudflare/dist/
 /cloudflare/.wrangler/
